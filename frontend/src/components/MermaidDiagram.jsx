@@ -7,7 +7,9 @@ import './MermaidDiagram.css';
 mermaid.initialize({
   startOnLoad: false,
   theme: 'dark',
-  securityLevel: 'loose',
+  // 'strict' stops AI-written diagrams from adding javascript: links or click handlers.
+  // 'loose' let a diagram like `click A "javascript:..."` run script when clicked.
+  securityLevel: 'strict',
   fontFamily: 'Inter, sans-serif',
   logLevel: 5,
 });
