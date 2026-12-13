@@ -31,7 +31,7 @@ one-point-interview-ai/
 ## 🚀 Local Development Setup
 
 ### Prerequisites
-- **Node.js**: v20+ (Node 22 or 24 recommended)
+- **Node.js**: v22+ (Node 24 recommended)
 - **npm**: v10+
 - **Firebase Project**: With Authentication (Email + Google) and Cloud Firestore enabled
 - **AI Provider API Key**: At least one of `GEMINI_API_KEY` (required) or `GROQ_API_KEY` (for fast LPUs)
@@ -67,7 +67,7 @@ cp backend/.env.example backend/.env
 | `FIREBASE_CLIENT_EMAIL`| Service account email | **Yes** |
 | `FIREBASE_PRIVATE_KEY` | Service account private key (`\n` escaped) | **Yes** |
 | `GEMINI_API_KEY` | Google Gemini API key for conversational AI & fallbacks | **Yes** |
-| `GROQ_API_KEY` | Groq LPU API key for ultra-low-latency 300ms inference | Optional (Recommended) |
+| `GROQ_API_KEY` | Groq LPU API key for low-latency streaming inference | Optional (Recommended) |
 | `OPENROUTER_API_KEY` | OpenRouter API key for free multi-model routing | Optional |
 | `OPENAI_API_KEY` | OpenAI API key for structured code review auditor | Optional |
 | `ALLOWED_ORIGINS` | Comma-separated CORS origins (`http://localhost:3001,http://localhost:3000`) | Optional |

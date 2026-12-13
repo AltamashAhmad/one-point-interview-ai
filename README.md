@@ -3,12 +3,11 @@
 # 🎯 OnePoint Interview AI
 ### The Enterprise Mock Interview Platform for FAANG+ Engineering Candidates
 
-[![Live Production](https://img.shields.io/badge/Live%20Platform-Visit%20App-6366f1?style=for-the-badge&logo=aws&logoColor=white)](https://main.d369q8sr84jlxa.amplifyapp.com/)
 [![CI Status](https://img.shields.io/github/actions/workflow/status/AltamashAhmad/one-point-interview-ai/ci.yml?branch=main&style=for-the-badge&label=CI%20Build)](https://github.com/AltamashAhmad/one-point-interview-ai/actions)
 [![React 19](https://img.shields.io/badge/React-19.1-61DAFB?style=for-the-badge&logo=react&logoColor=black)](https://react.dev)
 [![Node.js](https://img.shields.io/badge/Node.js-Express%205-339933?style=for-the-badge&logo=node.js&logoColor=white)](https://nodejs.org)
 [![Firebase](https://img.shields.io/badge/Firebase-Auth%20%26%20Firestore-FFCA28?style=for-the-badge&logo=firebase&logoColor=black)](https://firebase.google.com)
-[![Groq LPU](https://img.shields.io/badge/Inference-Groq%20300ms%20LPU-f55036?style=for-the-badge&logo=fastapi&logoColor=white)](https://groq.com)
+[![Groq LPU](https://img.shields.io/badge/Inference-Groq%20LPU-f55036?style=for-the-badge&logo=fastapi&logoColor=white)](https://groq.com)
 [![Gemini 2.5](https://img.shields.io/badge/LLM-Google%20DeepMind%20Gemini-8b5cf6?style=for-the-badge&logo=google&logoColor=white)](https://deepmind.google/technologies/gemini/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg?style=for-the-badge)](LICENSE)
 
@@ -16,7 +15,7 @@
 
 **OnePoint AI** transforms technical interview preparation from isolated problem-solving into a realistic, high-pressure conversational simulation. It replicates genuine senior and staff-level FAANG technical rounds across **Data Structures & Algorithms**, **High-Level System Design**, **Low-Level Object-Oriented Design**, and **Behavioral Leadership**.
 
-[Explore Live Demo](https://main.d369q8sr84jlxa.amplifyapp.com/) · [Documentation](#-system-architecture) · [Getting Started](#-quickstart--local-development) · [Contributing](CONTRIBUTING.md)
+[Documentation](#-system-architecture) · [Getting Started](#-quickstart--local-development) · [Contributing](CONTRIBUTING.md)
 
 <br/>
 
@@ -53,7 +52,7 @@ OnePoint AI acts as a **strict, adaptive Principal/Staff Engineer**. It evaluate
 ```
 
 ### 1. ⚡ Ultra-Low Latency Conversational Engine
-- **300ms Time-to-First-Token**: Driven by Groq LPUs (`qwen/qwen3.8-27b` and `openai/gpt-oss-120b`) with streaming Server-Sent Events (SSE).
+- **Streaming responses**: Driven by Groq LPUs (`qwen/qwen3.8-27b` and `openai/gpt-oss-120b`) with streaming Server-Sent Events (SSE).
 - **Multi-Provider Fallback Gateway**: Automatic resilience across Groq, Google DeepMind Gemini 2.5 Flash, and OpenRouter with automatic cooldown management for rate limits.
 - **Strict Anti-Spoiler Guardrails**: The interviewer prompts, hints, and probes; it never hallucinates, acts as the candidate, or prematurely spoils optimal solutions.
 
@@ -166,10 +165,10 @@ flowchart TD
 |---|---|---|
 | **Frontend Framework** | React 19, Vite 8 | Ultra-fast HMR and optimized component lifecycle |
 | **Code Editor** | Monaco Editor (`@monaco-editor/react`) | Native VS Code editing experience with multi-language AST support |
-| **Styling & Design** | CSS Design Tokens, JetBrains Mono, Inter | Modern Glassmorphic dark/light UI with zero layout shifts |
+| **Styling & Design** | CSS Design Tokens, JetBrains Mono, Inter | Modern Glassmorphic dark/light UI |
 | **Formatting & Math** | Remark GFM, KaTeX, PrismJS | Mathematical notation, asymptotic complexity notation, syntax highlighting |
 | **Diagrams** | Mermaid.js (Lazy-loaded) | Dynamic rendering of state diagrams, recursion trees, and dry runs |
-| **Backend Framework** | Node.js 20+, Express 5 | Scalable REST API with non-blocking event streams |
+| **Backend Framework** | Node.js 22+, Express 5 | Scalable REST API with non-blocking event streams |
 | **Database** | Google Cloud Firestore | High-performance distributed NoSQL storage for sessions and transcripts |
 | **Authentication** | Firebase Authentication | Cryptographically verified JWT sessions with token revocation |
 | **API Defense** | Firebase App Check (reCAPTCHA v3) | Cryptographic origin attestation preventing unauthorized API abuse |
@@ -258,7 +257,7 @@ cd backend && npm test
 
 # ── Frontend Tests (Vitest) ────────────────────────────────
 cd frontend && npm test
-# Output: 33 test files passed, 179 tests passed (100%)
+# Output: 34 test files passed, 180 tests passed (100%)
 
 # ── Frontend Linter (ESLint) ───────────────────────────────
 cd frontend && npm run lint
@@ -279,7 +278,7 @@ cd frontend && npm run build && npm run check:size
 | `GET` | `/api/health/ready` | Service readiness probe (verifies Firestore) | No |
 | `GET` | `/api/meta` | Live model catalogue, availability, and RPM/RPD | No |
 | `GET` | `/api/public/status` | Public platform settings (signup status) | No |
-| `GET` | `/api/questions/companies` | List of 200+ companies for autocomplete | Yes |
+| `GET` | `/api/questions/companies` | List of 200 companies for autocomplete | Yes |
 | `GET` | `/api/sessions` | List candidate sessions with filters | Yes |
 | `POST` | `/api/sessions` | Create a new interview or tutor session | Yes |
 | `GET` | `/api/sessions/:id` | Fetch full session transcript and state | Yes |
@@ -298,7 +297,7 @@ cd frontend && npm run build && npm run check:size
 
 We enforce responsible security practices. Read our full policy in [SECURITY.md](SECURITY.md).
 - To report a vulnerability, please use [GitHub Security Advisories](https://github.com/AltamashAhmad/one-point-interview-ai/security/advisories/new) or contact **altamashahmadajaz2@gmail.com**.
-- Production builds contain zero API keys or secrets (`check-secrets` pipeline verified).
+- LLM API keys (Groq, Gemini, OpenAI) are read only by the backend. The frontend build gets only the public Firebase web config and the reCAPTCHA site key.
 
 ---
 
